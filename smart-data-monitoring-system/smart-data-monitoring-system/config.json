@@ -1,0 +1,26 @@
+{
+  "database": "demo.db",
+  "log_file": "alerts.log",
+  "report_dir": "reports",
+  "tables": [
+    {
+      "name": "orders",
+      "timestamp_column": "created_at",
+      "checks": [
+        {"type": "freshness", "max_age_minutes": 60},
+        {"type": "row_count", "min_rows": 100},
+        {"type": "null_rate", "column": "customer_id", "max_rate": 0.02},
+        {"type": "duplicates", "column": "order_id"}
+      ]
+    },
+    {
+      "name": "customers",
+      "timestamp_column": "updated_at",
+      "checks": [
+        {"type": "freshness", "max_age_minutes": 1440},
+        {"type": "row_count", "min_rows": 10},
+        {"type": "null_rate", "column": "email", "max_rate": 0.05}
+      ]
+    }
+  ]
+}
